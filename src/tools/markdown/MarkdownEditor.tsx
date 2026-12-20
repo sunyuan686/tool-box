@@ -140,13 +140,14 @@ export function MarkdownEditor() {
 
   const handleFileChange = useCallback(
     async (event: React.ChangeEvent<HTMLInputElement>) => {
-      const files = event.target.files
+      // Snapshot first: clearing the value empties input.files, which is a live FileList.
+      const files = Array.from(event.target.files ?? [])
       event.target.value = ''
-      if (!files?.length) return
+      if (!files.length) return
 
       try {
         const loaded = await Promise.all(
-          Array.from(files).map(async (file) => {
+          files.map(async (file) => {
             const text = await file.text()
             return createDocument({
               name: nameFromFilename(file.name),
@@ -245,6 +246,7 @@ export function MarkdownEditor() {
           <div className="editor-surface">
             <CodeMirror
               key={activeDoc.id}
+              className="editor-host"
               value={content}
               height="100%"
               theme="none"

@@ -1,10 +1,19 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { BrandIcon } from './BrandIcon'
 import { HomeIcon, ShieldLocalIcon, ToolIcon } from './icons/ToolIcons'
 import { SITE_NAME } from '../lib/brand'
 import { tools } from '../lib/tools'
 
 export function Layout() {
+  const { pathname } = useLocation()
+  const contentRef = useRef<HTMLElement>(null)
+
+  // The content area owns scrolling, so the browser no longer resets scroll on navigation.
+  useEffect(() => {
+    contentRef.current?.scrollTo(0, 0)
+  }, [pathname])
+
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -44,7 +53,7 @@ export function Layout() {
             <span>本地处理，数据不上传服务器</span>
           </p>
         </header>
-        <main className="page-content">
+        <main className="page-content" ref={contentRef}>
           <Outlet />
         </main>
       </div>

@@ -72,6 +72,7 @@ p {
   margin: 0;
 }
 
+/* 外壳固定为一屏高，面板才能“填满剩余高度”并在内部滚动；放不下的内容由 .page-content 滚动。 */
 .app-shell {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
@@ -328,7 +329,6 @@ p {
   gap: 12px;
   min-height: 0;
   flex: 1;
-  overflow: hidden;
 }
 
 .json-tool-head,
@@ -594,7 +594,7 @@ span.json-doc-name {
   display: flex;
   flex-direction: column;
   flex: 1;
-  min-height: 0;
+  min-height: 360px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
@@ -756,6 +756,14 @@ span.json-doc-name {
   min-height: 0;
   border: none;
   border-radius: 0;
+}
+
+/* 对话框里的差异视图同样要接上高度链，列表才能在对话框内滚动。 */
+.diff-view-dialog {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
 
 .diff-view-dialog .diff-summary {
@@ -1021,13 +1029,13 @@ span.json-doc-name {
   gap: 16px;
   flex: 1;
   min-height: 0;
-  overflow: hidden;
 }
 
 .editor-panel {
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  /* 最小为“面板头 + 编辑区最小高度”：窗口再矮也不压扁裁切，而是让内容区滚动。 */
+  min-height: min-content;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
@@ -1132,10 +1140,16 @@ span.json-doc-name {
   box-shadow: var(--focus-ring);
 }
 
+/* 编辑区的尺寸不随内容变化：固有高度只认 min-height，多出来的内容在内部滚动，剩余空间由 flex 分配。 */
 .editor-surface {
   flex: 1;
-  min-height: 0;
-  overflow: hidden;
+  min-height: 360px;
+  contain: size;
+}
+
+/* react-codemirror 的包裹层本身没有高度，而它的 height="100%" 加在下一层的 .cm-editor 上，需要这一层先撑满。 */
+.editor-host {
+  height: 100%;
 }
 
 .editor-surface .cm-editor {
@@ -1565,11 +1579,12 @@ span.json-doc-name {
   color: var(--accent);
 }
 
+/* 和编辑区一样保留最小高度：窗口太矮时不压没，由内容区滚动。 */
 .merge-diff-view {
   display: flex;
   flex-direction: column;
   flex: 1;
-  min-height: 0;
+  min-height: 360px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
@@ -1798,7 +1813,14 @@ span.json-doc-name {
 
   .editor-grid {
     grid-template-columns: 1fr;
-    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  .editor-surface {
+    min-height: 280px;
+  }
+
+  .merge-diff-view {
+    min-height: 280px;
   }
 }
 

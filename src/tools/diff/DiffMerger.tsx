@@ -252,6 +252,7 @@ export function DiffMerger() {
             </div>
             <div className="editor-surface">
               <CodeMirror
+                className="editor-host"
                 value={leftText}
                 height="100%"
                 theme="none"
@@ -268,6 +269,7 @@ export function DiffMerger() {
             </div>
             <div className="editor-surface">
               <CodeMirror
+                className="editor-host"
                 value={resultText}
                 height="100%"
                 theme="none"
@@ -284,6 +286,7 @@ export function DiffMerger() {
             </div>
             <div className="editor-surface">
               <CodeMirror
+                className="editor-host"
                 value={rightText}
                 height="100%"
                 theme="none"

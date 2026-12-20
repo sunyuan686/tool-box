@@ -363,13 +363,14 @@ export function JsonFormatter() {
 
   const handleFileChange = useCallback(
     async (event: React.ChangeEvent<HTMLInputElement>) => {
-      const files = event.target.files
+      // Snapshot first: clearing the value empties input.files, which is a live FileList.
+      const files = Array.from(event.target.files ?? [])
       event.target.value = ''
-      if (!files?.length) return
+      if (!files.length) return
 
       try {
         const loaded = await Promise.all(
-          Array.from(files).map(async (file) => {
+          files.map(async (file) => {
             const text = await file.text()
             return createDocument({
               name: nameFromFilename(file.name),
@@ -589,6 +590,7 @@ export function JsonFormatter() {
           <div className="editor-surface">
             <CodeMirror
               key={activeDoc.id}
+              className="editor-host"
               value={input}
               height="100%"
               theme="none"
@@ -615,6 +617,7 @@ export function JsonFormatter() {
           <div className="editor-surface">
             <CodeMirror
               key={`${activeDoc.id}-out`}
+              className="editor-host"
               value={output}
               height="100%"
               theme="none"
